@@ -1,0 +1,26 @@
+{
+  "skill_name": "nanobot-restart",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-restart",
+      "prompt": "帮我重启一下 nanobot",
+      "expected_output": "执行完整 stop-then-start 流程：检测现有 gateway 进程，停止它们，运行 start-nanobot.ps1，验证健康端点返回 200",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "troubleshoot-unresponsive",
+      "prompt": "nanobot 好像卡住了，Telegram bot 没反应，帮我看看是不是挂了",
+      "expected_output": "先检测 gateway 进程是否存在；检查健康端点；如果进程在但端点不通则重启；如果进程不在则冷启动",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "reload-config",
+      "prompt": "我刚改了 nanobot 的 config.json，帮我重新加载配置生效",
+      "expected_output": "识别需要重启 gateway 来重新加载配置，执行 stop-then-start 流程",
+      "files": []
+    }
+  ]
+}
